@@ -141,6 +141,14 @@
       }
     }
     else{
+      //lógica para evtar duplicidade de SKU
+      const produto=data.products.find(x => x.sku == sku);
+      console.log(produto);
+      if(produto)
+      {
+        notify("SKU já registrado");
+        return;
+      }
       data.products.push({id:Math.max(0,...data.products.map(p=>p.id))+1,name,sku,category,price,stock});
     }
     persist();
