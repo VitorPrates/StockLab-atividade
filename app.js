@@ -17,6 +17,9 @@
       {id:1,product:'Mouse sem fio Pro',type:'saida',quantity:2,note:'Venda balcão',date:'2026-11-18T10:05:00'},
       {id:2,product:'Caneta gel azul',type:'entrada',quantity:12,note:'Reposição',date:'2026-11-18T11:20:00'},
       {id:3,product:'Monitor LED 24',type:'saida',quantity:1,note:'Pedido 387',date:'2026-11-19T14:40:00'}
+    ],
+    credenciais:[
+      {id:1, login: "admin", senha:'1234'}
     ]
   });
 
@@ -237,6 +240,14 @@
     notify('Exportação concluída.');
   }
 
+  function tentarlogin()
+  {
+    $('login-display').classList.add("login-feito")
+  }
+
+
+
+
   document.querySelectorAll('.nav-link').forEach(b=>b.addEventListener('click',()=>tab(b.dataset.tab)));
 
   document.querySelectorAll('[data-open-tab]').forEach(b=>b.addEventListener('click',()=>tab(b.dataset.openTab)));
@@ -266,4 +277,7 @@
   
   $('reset-btn').addEventListener('click',()=>{if(confirm('Restaurar os dados iniciais da demonstração? As alterações feitas neste navegador serão perdidas.')){data=initialData();persist();$('search-input').value='';$('category-filter').value='';render();notify('Dados da demonstração restaurados.');}});
   render();
+
+  $('login-form').addEventListener("submit", tentarlogin);
+
 })();
