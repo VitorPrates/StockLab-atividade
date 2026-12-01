@@ -157,11 +157,34 @@
     notify(id?'Produto atualizado.':'Produto cadastrado.');
   }
 
-  function removeProduct(id)
+  function openexcluindo(id)
   {
-    data.products=data.products.filter(p=>p.id!==id);
+    $('product-form').reset();
+    const produto=data.products.find(x=>x.id===id);
+    console.log(produto);
+    $('produto-excluir').textContent = `${produto.name}`
+    $('exluindo-dialog').showModal()
+  }
+
+
+  function removeProduct(event)
+  {
+    event.preventDefault()
+    const confirmacao=$('input-name-excluindo').value.trim()
+    const id=Number($('product-id').value);
+    
+    const produto=data.products.find(x=>x.name == $('produto-excluir').textContent.trim());
+    
+    if(produto.name !== confirmacao)
+    {
+      notify('Confirmação falhou!');
+      return;
+    }
+    console.log("ta certo");
     persist();
     render();
+    data.products=data.products.filter(p=>p.name !== $('produto-excluir').textContent.trim())
+    $('exluindo-dialog').close();
     notify('Produto excluído.');
   }
 
@@ -220,9 +243,20 @@
 
   document.querySelectorAll('[data-close]').forEach(b=>b.addEventListener('click',()=>$(b.dataset.close).close()));
   
-  $('add-btn').addEventListener('click',()=>openProduct());$('product-form').addEventListener('submit',saveProduct);
+  $('add-btn').addEventListener('click',()=>openProduct());
+  $('product-form').addEventListener('submit',saveProduct);
 
-  $('product-table').addEventListener('click',e=>{const edit=e.target.closest('[data-edit]'),remove=e.target.closest('[data-remove]');if(edit)openProduct(Number(edit.dataset.edit));if(remove)removeProduct(Number(remove.dataset.remove));});
+
+
+  $('product-table').addEventListener('click',e=>{
+    const edit=e.target.closest('[data-edit]'),
+    remove=e.target.closest('[data-remove]');
+    if(edit)openProduct(Number(edit.dataset.edit));
+    // if(remove)removeProduct(Number(remove.dataset.remove));
+    if(remove)openexcluindo(Number(remove.dataset.remove));
+  });
+
+  $('exluindo-form').addEventListener("submit",removeProduct)
 
   $('search-input').addEventListener('input',renderProducts);$('category-filter').addEventListener('change',renderProducts);
 

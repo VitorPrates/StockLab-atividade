@@ -169,6 +169,7 @@
       </main>
     </div>
   </div>
+
   <dialog id="product-dialog" class="dialog">
     <form id="product-form" method="dialog" class="dialog-inner">
       <div class="dialog-top">
@@ -190,6 +191,7 @@
           produto</button></div>
     </form>
   </dialog>
+
   <dialog id="movement-dialog" class="dialog">
     <form id="movement-form" method="dialog" class="dialog-inner">
       <div class="dialog-top">
@@ -207,6 +209,16 @@
       <div class="dialog-actions"><button type="button" class="button ghost"
           data-close="movement-dialog">Cancelar</button><button type="submit" class="button primary">Registrar
           movimentação</button></div>
+    </form>
+  </dialog>
+
+  <dialog id="exluindo-dialog" class="dialog">
+    <form id="exluindo-form" method="dialog" class="form-excluindo table-actions dialog-inner">
+        <h2>Deseja Excluir "<span id="produto-excluir"></span>"?</h2>
+        <p>Para confirmar, Digite o nome do item</p>
+        <input type="text" name="" id="input-name-excluindo">
+        <button type="submit" class="danger" id="confirmar-exclusao">Excluir</button>
+        <button>Cancelar</button>
     </form>
   </dialog>
 </body>
