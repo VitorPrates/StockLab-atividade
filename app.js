@@ -159,7 +159,7 @@
 
   function openexcluindo(id)
   {
-    $('product-form').reset();
+    $('exluindo-form').reset();
     const produto=data.products.find(x=>x.id===id);
     console.log(produto);
     $('produto-excluir').textContent = `${produto.name}`
@@ -180,10 +180,10 @@
       notify('Confirmação falhou!');
       return;
     }
+    data.products=data.products.filter(p=>p.name !== $('produto-excluir').textContent.trim())
     console.log("ta certo");
     persist();
     render();
-    data.products=data.products.filter(p=>p.name !== $('produto-excluir').textContent.trim())
     $('exluindo-dialog').close();
     notify('Produto excluído.');
   }
