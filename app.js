@@ -31,7 +31,7 @@
 
   try { 
     const saved = JSON.parse(localStorage.getItem(KEY));
-    data = saved?.products && saved?.movements ? saved : initialData();
+    data = saved?.products && saved?.movements && saved?.credenciais ? saved : initialData();
   }
   catch {
     data = initialData();
@@ -242,6 +242,23 @@
 
   function tentarlogin()
   {
+    const login = $('input-login').value.trim()
+    const senha = $('input-senha').value.trim()
+    console.log(login);
+    
+    const credenciados = data.credenciais.find((log) => log.login == login);
+
+    if(!credenciados)
+    {
+      notify("LOGIN NÃO ENCONTRADO");
+      return;
+    }
+    if(!(data.credenciais.find((log) => log.senha == senha)))
+    {
+      notify("SENHA OU USUÁRIO INCORRETO(S)");
+      return;
+    }
+    notify("Login efetuado com sucesso!");
     $('login-display').classList.add("login-feito")
   }
 

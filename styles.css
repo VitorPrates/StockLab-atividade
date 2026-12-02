@@ -834,7 +834,7 @@ footer {
 
 .toast {
     display: none;
-    position: fixed;
+    position: absolute;
     bottom: 25px;
     right: 27px;
     border-radius: 10px;
@@ -843,7 +843,7 @@ footer {
     padding: 12px 18px;
     box-shadow: 0 12px 35px #101c3c44;
     font-size: 12px;
-    z-index: 5
+    z-index: 95;
 }
 
 .toast.visible {
