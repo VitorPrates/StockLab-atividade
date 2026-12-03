@@ -66,7 +66,7 @@
       produtos:['Produtos','Catálogo de produtos','Cadastre e mantenha as informações dos itens comercializados.'],
       movimentacoes:['Movimentações','Entradas e saídas','Consulte o histórico de movimentações e registre novas operações.'],
       sobre:['Sobre o sistema','Conheça o StockLab','Informações para a equipe responsável pela evolução desta solução.'],
-      configuracoes:['Configurações','Cadastro de credenciados','Controle de acessos da equipe']}; const [crumb,title,desc]=titles[name]; $('crumb').textContent=crumb;$('page-title').textContent=title;$('page-description').textContent=desc;render();
+      configuracoes:['Configurações','Gerenciamento de Credenciados','Controle de acessos da equipe']}; const [crumb,title,desc]=titles[name]; $('crumb').textContent=crumb;$('page-title').textContent=title;$('page-description').textContent=desc;render();
   }
 
   const status = p => p.stock===0 ? ['Sem estoque','zero'] : p.stock<5 ? ['Estoque baixo','low'] : ['Disponível','good'];
@@ -287,6 +287,53 @@
     $('login-display').classList.add("login-feito")
   }
 
+  //credenciados
+  function openCredenciados(id)
+  {
+    $('credenciado-form').reset();
+    const p=data.products.find(x=>x.id===id);
+    $('product-dialog-title').textContent=p?'Editar Funcionário':'Novo Funcionário';
+    $('product-id').value=p?.id??'';
+    $('input-name').value=p?.name??'';
+    $('input-sku').value=p?.sku??'';
+    $('input-category').value=p?.category??'Informática';
+    $('input-price').value=p?.price??'';
+    $('input-stock').value=p?.stock??'';
+    $('credenciado-dialog').showModal();
+  }
+
+
+
+  function openremovercredenciado(id)
+  {
+    $('exluindo-form').reset();
+    const produto=data.products.find(x=>x.id===id);
+    console.log(produto);
+    $('produto-excluir').textContent = `${produto.name}`
+    $('exluindo-dialog').showModal()
+  }
+
+
+  function removercredenciado(event)
+  {
+    event.preventDefault()
+    const confirmacao=$('input-name-excluindo').value.trim()
+    const id=Number($('product-id').value);
+    
+    const produto=data.products.find(x=>x.name == $('produto-excluir').textContent.trim());
+    
+    if(produto.name !== confirmacao)
+    {
+      notify('Confirmação falhou!');
+      return;
+    }
+    data.products=data.products.filter(p=>p.name !== $('produto-excluir').textContent.trim())
+    console.log("ta certo");
+    persist();
+    render();
+    $('exluindo-dialog').close();
+    notify('Produto excluído.');
+  }
 
 
 
@@ -307,6 +354,13 @@
     // if(remove)removeProduct(Number(remove.dataset.remove));
     if(remove)openexcluindo(Number(remove.dataset.remove));
   });
+
+  $('credenciados-table').addEventListener("click",e=>{
+     const edit=e.target.closest('[data-edit]'),
+    remove=e.target.closest('[data-remove]');
+    if(edit)openCredenciados(Number(edit.dataset.edit));
+    if(remove)openexcluindo(Number(remove.dataset.remove));
+  })
 
   $('exluindo-form').addEventListener("submit",removeProduct)
 
