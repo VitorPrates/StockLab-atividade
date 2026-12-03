@@ -157,6 +157,7 @@
             </div>
           </div>
         </section>
+
         <section class="tab-content hidden" id="tab-sobre">
           <div class="panel info-panel">
             <div class="label-overline">SOBRE O STOCKLAB</div>
@@ -176,6 +177,62 @@
               externos.</div>
           </div>
         </section>
+
+        
+
+        <section class="tab-content hidden" id="tab-movimentacoes">
+          <div class="panel">
+            <div class="panel-head">
+              <div>
+                <h2>Histórico de movimentações</h2>
+                <p>Entradas e saídas registradas na aplicação.</p>
+              </div><button class="button primary compact" id="move-btn">＋ Registrar movimentação</button>
+            </div>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Data</th>
+                    <th>Produto</th>
+                    <th>Operação</th>
+                    <th>Quantidade</th>
+                    <th>Observação</th>
+                  </tr>
+                </thead>
+                <tbody id="movement-table"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- Configurações -->
+        <section class="tab-content hidden" id="tab-configuracoes">
+            <div class="panel">
+            <div class="panel-head spaced">
+              <div>
+                <h2>Credenciados</h2>
+                <p>Gerencie os credenciados com acesso ao sistema</p>
+              </div><button class="button ghost compact" id="export-btn">Adicionar novo</button>
+            </div>
+            <div class="filters"><label class="searchbox"><span>⌕</span><input id="cred-search-input" type="search"
+                  placeholder="Buscar por credenciado" aria-label="Buscar por credenciado"></label></div>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Nome</th>
+                    <th>Ações</th>
+                  </tr>
+                </thead>
+                <tbody id="credenciados-table">
+
+                </tbody>
+              </table>
+            </div>
+            <div class="table-footer"><span id="table-credenciados-summary"></span><span>StockLab • Credenciados</span></div>
+          </div>
+        </section>
+
         <footer>StockLab © 2026 · Software fictício para atividade educacional</footer>
       </main>
     </div>

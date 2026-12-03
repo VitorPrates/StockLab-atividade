@@ -44,7 +44,7 @@
       notify('O navegador não conseguiu salvar os dados localmente.');
     }};
   
-  let currentTab='inicio';
+  let currentTab='configuracoes';
   let notificationTimer;
 
   function notify(message)
@@ -61,7 +61,12 @@
     currentTab=name;
     for(const b of document.querySelectorAll('.nav-link')) b.classList.toggle('active',b.dataset.tab===name);
     for(const s of document.querySelectorAll('.tab-content')) s.classList.toggle('hidden',s.id!==`tab-${name}`);
-    const titles={inicio:['Visão geral','Visão geral do estoque','Acompanhe os produtos, o saldo disponível e as últimas movimentações.'],produtos:['Produtos','Catálogo de produtos','Cadastre e mantenha as informações dos itens comercializados.'],movimentacoes:['Movimentações','Entradas e saídas','Consulte o histórico de movimentações e registre novas operações.'],sobre:['Sobre o sistema','Conheça o StockLab','Informações para a equipe responsável pela evolução desta solução.'],configuracoes:['Configurações','Cadastro de credenciados','Controle de acessos da equipe']}; const [crumb,title,desc]=titles[name]; $('crumb').textContent=crumb;$('page-title').textContent=title;$('page-description').textContent=desc;render();
+    const titles={
+      inicio:['Visão geral','Visão geral do estoque','Acompanhe os produtos, o saldo disponível e as últimas movimentações.'],
+      produtos:['Produtos','Catálogo de produtos','Cadastre e mantenha as informações dos itens comercializados.'],
+      movimentacoes:['Movimentações','Entradas e saídas','Consulte o histórico de movimentações e registre novas operações.'],
+      sobre:['Sobre o sistema','Conheça o StockLab','Informações para a equipe responsável pela evolução desta solução.'],
+      configuracoes:['Configurações','Cadastro de credenciados','Controle de acessos da equipe']}; const [crumb,title,desc]=titles[name]; $('crumb').textContent=crumb;$('page-title').textContent=title;$('page-description').textContent=desc;render();
   }
 
   const status = p => p.stock===0 ? ['Sem estoque','zero'] : p.stock<5 ? ['Estoque baixo','low'] : ['Disponível','good'];
@@ -75,7 +80,7 @@
     $('low-stock-list').innerHTML=low.length?low.map(p=>`<div class="item-row"><div><div class="item-name">${escape(p.name)}</div><div class="item-sub">${escape(p.sku)} · ${escape(p.category)}</div></div><span class="qty-tag">${number(p.stock)} unidade(s)</span></div>`).join(''):'<div class="empty">Nenhum produto em atenção neste momento.</div>';
     const latest=[...data.movements].reverse().slice(0,4);
     $('recent-movements').innerHTML=latest.length?latest.map(m=>`<div class="item-row"><div class="movement-meta"><span class="movement-type ${m.type==='saida'?'saida':''}">${m.type==='saida'?'↗':'↙'}</span><div><div class="item-name">${escape(m.product)}</div><div class="item-sub">${m.type==='saida'?'Saída':'Entrada'} · ${new Date(m.date).toLocaleDateString('pt-BR')}</div></div></div><strong>${m.type==='saida'?'-':'+'}${number(m.quantity)}</strong></div>`).join(''):'<div class="empty">Ainda não há movimentações registradas.</div>';
-    renderProducts();renderMovements();
+    renderProducts();renderMovements();renderCredenciados();
   }
 
   function filtered()
@@ -101,6 +106,25 @@
                   class="danger" data-remove="${p.id}">Excluir</button></div>
       </td>
     </tr>`}).join(''):'<tr><td colspan="6" style="text-align:center;padding:35px">Nenhum produto encontrado.</td></tr>';
+  }
+
+  function filtroCredenciados()
+  {
+    const query=$('cred-search-input').value.trim();
+    return data.credenciais.filter(p=>((!query||p.login.includes(query))));
+  }
+  function renderCredenciados()
+  {
+    let retornocred=filtroCredenciados();
+    $('table-credenciados-summary').textContent=`Exibindo ${retornocred.length} de ${data.credenciais.length} Credenciado(s)`;
+    $('credenciados-table').innerHTML=retornocred.length?retornocred.map(p=>{const[s,c]=status(p);
+    return `<tr>
+    <td><strong>${escape(p.login)}</strong></td>
+      <td>
+          <div class="table-actions"><button type="button" data-edit="${p.id}">Editar</button><button type="button"
+                  class="danger" data-remove="${p.id}">Excluir</button></div>
+      </td>
+    </tr>`}).join(''):'<tr><td colspan="6" style="text-align:center;padding:35px">Nenhum Credenciado encontrado.</td></tr>';
   }
 
   function renderMovements()
@@ -159,6 +183,7 @@
     $('product-dialog').close();
     notify(id?'Produto atualizado.':'Produto cadastrado.');
   }
+
 
   function openexcluindo(id)
   {
@@ -273,7 +298,6 @@
   
   $('add-btn').addEventListener('click',()=>openProduct());
   $('product-form').addEventListener('submit',saveProduct);
-
 
 
   $('product-table').addEventListener('click',e=>{
