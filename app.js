@@ -306,10 +306,15 @@
     if(id)
     {
       const C = data.credenciais.find(x=>x.id===id);
-      if(C.login == nome && C.senha == oldSenha)
+      if(C.senha == oldSenha)
       {
         C.senha = newSenha? newSenha : oldSenha
         C.login = newname? newname : nome
+      }
+      else
+      {
+        notify("Campos incorretos!");
+        return;
       }
     }
     else{
