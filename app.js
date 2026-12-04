@@ -44,7 +44,7 @@
       notify('O navegador não conseguiu salvar os dados localmente.');
     }};
   
-  let currentTab='configuracoes';
+  let currentTab='inicio';
   let notificationTimer;
 
   function notify(message)
@@ -111,13 +111,15 @@
   function filtroCredenciados()
   {
     const query=$('cred-search-input').value.trim();
-    return data.credenciais.filter(p=>((!query||p.login.includes(query))));
+    return data.credenciais.filter(p=>(!query||p.login.includes(query)));
   }
+
   function renderCredenciados()
   {
     let retornocred=filtroCredenciados();
     $('table-credenciados-summary').textContent=`Exibindo ${retornocred.length} de ${data.credenciais.length} Credenciado(s)`;
-    $('credenciados-table').innerHTML=retornocred.length?retornocred.map(p=>{const[s,c]=status(p);
+    $('credenciados-table').innerHTML=retornocred.length?retornocred.map(p=>{console.log(p);
+    
     return `<tr>
     <td><strong>${escape(p.login)}</strong></td>
       <td>
@@ -288,17 +290,50 @@
   }
 
   //credenciados
+  function saveFuncionaio(event)
+  {
+    event.preventDefault();
+    const id=Number($('credenciado-id').value); 
+    const nome=$('input-name-funcionario').value.trim(),
+    newname = $('input-novoname-funcionario').value.trim(),
+    oldSenha=$('input-antigasenha').value.trim(),
+    newSenha=$('input-novasenha').value.trim();
+    if(!nome||!newSenha)
+    {
+      notify('Revise os campos!');
+      return;
+    }
+    if(id)
+    {
+      const C = data.credenciais.find(x=>x.id===id);
+      if(C.login == nome && C.senha == oldSenha)
+      {
+        C.senha = newSenha? newSenha : oldSenha
+        C.login = newname? newname : nome
+      }
+    }
+    else{
+      data.credenciais.push({id:Math.max(0,...data.credenciais.map(p=>p.id))+1,"login":nome,"senha":newSenha});
+    }
+    persist();
+    render();
+    $('credenciado-dialog').close();
+    notify(id?'Funcionário atualizado.':'Funcionário cadastrado.');
+  }
+
+
+
+
+
   function openCredenciados(id)
   {
     $('credenciado-form').reset();
-    const p=data.products.find(x=>x.id===id);
-    $('product-dialog-title').textContent=p?'Editar Funcionário':'Novo Funcionário';
-    $('product-id').value=p?.id??'';
-    $('input-name').value=p?.name??'';
-    $('input-sku').value=p?.sku??'';
-    $('input-category').value=p?.category??'Informática';
-    $('input-price').value=p?.price??'';
-    $('input-stock').value=p?.stock??'';
+    const p=data.credenciais.find(x=>x.id===id);
+    $('credenciados-dialog-title').textContent=p?'Editar Funcionário':'Novo Funcionário';
+    $('credenciado-id').value=p?.id??'';
+    $('input-name-funcionario').value=p?.login??'';
+    $('old-senha').style.display = p?.senha? "block" : 'none';
+    $('newname-funcionario').style.display = p?.login? "flex" : 'none';
     $('credenciado-dialog').showModal();
   }
 
@@ -374,5 +409,8 @@
   render();
 
   $('login-form').addEventListener("submit", tentarlogin);
+
+  $('novo-funcionario-btn').addEventListener("click",openCredenciados)
+  $('credenciado-form').addEventListener("submit",saveFuncionaio)
 
 })();

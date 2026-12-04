@@ -212,7 +212,7 @@
               <div>
                 <h2>Credenciados</h2>
                 <p>Gerencie os credenciados com acesso ao sistema</p>
-              </div><button class="button ghost compact" id="export-btn">Adicionar novo</button>
+              </div><button class="button ghost compact" id="novo-funcionario-btn">Adicionar novo</button>
             </div>
             <div class="filters"><label class="searchbox"><span>⌕</span><input id="cred-search-input" type="search"
                   placeholder="Buscar por credenciado" aria-label="Buscar por credenciado"></label></div>
@@ -284,7 +284,7 @@
     <form id="exluindo-form" method="dialog" class="form-excluindo table-actions dialog-inner">
         <h2>Deseja Excluir "<span id="produto-excluir"></span>"?</h2>
         <p>Para confirmar, Digite o nome do item</p>
-        <input type="text" name="" id="input-name-excluindo">
+        <input type="text"id="input-name-excluindo">
         <button type="submit" class="danger" id="confirmar-exclusao">Excluir</button>
         <button data-close="exluindo-dialog">Cancelar</button>
     </form>
@@ -294,16 +294,26 @@
     <form id="credenciado-form" method="dialog" class="dialog-inner">
       <div class="dialog-top">
         <div><span class="label-overline">Funcionários</span>
-          <h2 id="product-dialog-title">Novo Funcionário</h2>
+          <h2 id="credenciados-dialog-title">Novo Funcionário</h2>
         </div><button type="button" class="close-btn" data-close="credenciado-dialog" aria-label="Fechar">✕</button>
       </div><input type="hidden" id="credenciado-id">
       <div class="form-grid">
-        <label class="full">Nome do produto<input id="input-name" required maxlength="70" placeholder="Exemplilson Ferreira"></label>
-        <label>Senha antiga:<input id="input-antigasenha" type="password" required maxlength="20"></label>
-        <label>Nova Senha<input id="input-novasenha" type="password" step="1" min="0" required></label>
+        <label class="full">Nome do Funcionário<input name="nomefunca" type="text" id="input-name-funcionario" required maxlength="70" placeholder="Exemplilson Ferreira"></label>
+        <label class="full" id="newname-funcionario">Novo Nome<input type="text" id="input-novoname-funcionario" maxlength="70" placeholder="Exemplilson Ferreira"></label>
+        <label id="old-senha">
+          Senha antiga:
+        <input type="text" id="input-antigasenha" type="password" maxlength="20">
+        </label>
+
+        <label>
+          Nova Senha
+        <input id="input-novasenha" type="password" required>
+      </label>
       </div>
-      <div class="dialog-actions"><button type="button" class="button ghost"
-          data-close="product-dialog">Cancelar</button><button type="submit" class="button primary">Salvar</button></div>
+      <div class="dialog-actions">
+        <button type="button" class="button ghost"data-close="credenciado-dialog">Cancelar</button>
+        <button type="submit" class="button primary">Salvar</button>
+      </div>
     </form>
   </dialog>
 </body>
