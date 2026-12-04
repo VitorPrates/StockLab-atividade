@@ -280,6 +280,7 @@
     </form>
   </dialog>
 
+  <!-- Excluir Produtos -->
   <dialog id="exluindo-dialog" class="dialog">
     <form id="exluindo-form" method="dialog" class="form-excluindo table-actions dialog-inner">
         <h2>Deseja Excluir "<span id="produto-excluir"></span>"?</h2>
@@ -287,6 +288,18 @@
         <input type="text"id="input-name-excluindo">
         <button type="submit" class="danger" id="confirmar-exclusao">Excluir</button>
         <button data-close="exluindo-dialog">Cancelar</button>
+    </form>
+  </dialog>
+
+
+  <!-- Excluir Funcionários -->
+  <dialog id="exluindo-funca-dialog" class="dialog">
+    <form id="exluindo-funca-form" method="dialog" class="form-excluindo table-actions dialog-inner">
+        <h2>Deseja Excluir "<span id="funca-excluir"></span>"?</h2>
+        <p>Para confirmar, Digite o nome do Funcinário</p>
+        <input type="text" id="input-funca-excluir">
+        <button type="submit" class="danger" id="confirmar-exclusao">Excluir</button>
+        <button data-close="exluindo-funca-dialog">Cancelar</button>
     </form>
   </dialog>
 

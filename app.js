@@ -118,8 +118,7 @@
   {
     let retornocred=filtroCredenciados();
     $('table-credenciados-summary').textContent=`Exibindo ${retornocred.length} de ${data.credenciais.length} Credenciado(s)`;
-    $('credenciados-table').innerHTML=retornocred.length?retornocred.map(p=>{console.log(p);
-    
+    $('credenciados-table').innerHTML=retornocred.length?retornocred.map(p=>{
     return `<tr>
     <td><strong>${escape(p.login)}</strong></td>
       <td>
@@ -326,10 +325,6 @@
     notify(id?'Funcionário atualizado.':'Funcionário cadastrado.');
   }
 
-
-
-
-
   function openCredenciados(id)
   {
     $('credenciado-form').reset();
@@ -346,33 +341,35 @@
 
   function openremovercredenciado(id)
   {
-    $('exluindo-form').reset();
-    const produto=data.products.find(x=>x.id===id);
-    console.log(produto);
-    $('produto-excluir').textContent = `${produto.name}`
-    $('exluindo-dialog').showModal()
+    $('exluindo-funca-form').reset();
+    const funca=data.credenciais.find(x=>x.id===id);
+    console.log(funca);
+    $('funca-excluir').textContent = `${funca.login}`
+    $('exluindo-funca-dialog').showModal()
   }
-
 
   function removercredenciado(event)
   {
     event.preventDefault()
-    const confirmacao=$('input-name-excluindo').value.trim()
-    const id=Number($('product-id').value);
-    
-    const produto=data.products.find(x=>x.name == $('produto-excluir').textContent.trim());
-    
-    if(produto.name !== confirmacao)
-    {
+    const confirmacao=$('input-funca-excluir').value.trim()
+    // const id=Number($('product-id').value);
+    let funca;
+    try {
+      funca = data.credenciais.find(x=>x.login == confirmacao);
+      if((funca.login !== confirmacao) || !funca)
+      {
+        notify('Confirmação falhou!');
+        return;
+      }
+      data.credenciais = data.credenciais.filter(p=>p.login !== confirmacao)
+      console.log("ta certo");
+      persist();
+      render();
+      $('exluindo-funca-dialog').close();
+      notify('Funcionário excluído.');
+    } catch (error) {
       notify('Confirmação falhou!');
-      return;
     }
-    data.products=data.products.filter(p=>p.name !== $('produto-excluir').textContent.trim())
-    console.log("ta certo");
-    persist();
-    render();
-    $('exluindo-dialog').close();
-    notify('Produto excluído.');
   }
 
 
@@ -399,10 +396,11 @@
      const edit=e.target.closest('[data-edit]'),
     remove=e.target.closest('[data-remove]');
     if(edit)openCredenciados(Number(edit.dataset.edit));
-    if(remove)openexcluindo(Number(remove.dataset.remove));
+    if(remove)openremovercredenciado(Number(remove.dataset.remove));
   })
 
   $('exluindo-form').addEventListener("submit",removeProduct)
+  $('exluindo-funca-form').addEventListener("submit",removercredenciado)
 
   $('search-input').addEventListener('input',renderProducts);$('category-filter').addEventListener('change',renderProducts);
 
